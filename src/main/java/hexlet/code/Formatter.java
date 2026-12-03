@@ -5,37 +5,9 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.TreeSet;
-import tools.jackson.databind.*;
 import tools.jackson.databind.ObjectMapper;
 
 public class Formatter {
-
-    public static Set<String> sortKeys(
-            Map<String, Object> parseFile1, Map<String, Object> parseFile2) {
-        Set<String> sortKeys = new TreeSet<>();
-        sortKeys.addAll(parseFile1.keySet());
-        sortKeys.addAll(parseFile2.keySet());
-        return sortKeys;
-    }
-
-    public static String comparisonFils(
-            String key, Map<String, Object> parseFile1, Map<String, Object> parseFile2) {
-        boolean containkeys1 = parseFile1.containsKey(key);
-        boolean containkeys2 = parseFile2.containsKey(key);
-
-        if (containkeys1 && containkeys2) {
-            return Objects.equals(parseFile1.get(key), parseFile2.get(key))
-                    ? "unchanged"
-                    : "changed";
-        } else if (containkeys1 && !containkeys2) {
-            return "removed";
-        } else {
-            return "added";
-        }
-    }
 
     public static String valueProcessing(Object value) {
         if (value instanceof Map<?, ?>
@@ -49,23 +21,22 @@ public class Formatter {
         return String.valueOf(value);
     }
 
-    public static String stylishFormat(
-            Map<String, Object> parseFile1, Map<String, Object> parseFile2) {
+    public static String stylishFormat(List<Map<String, Object>> diff) {
 
         StringBuilder diffstylish = new StringBuilder("{\n");
-        Set<String> sortKeys = sortKeys(parseFile1, parseFile2);
-        for (String key : sortKeys) {
-            switch (comparisonFils(key, parseFile1, parseFile2)) {
-                case "unchanged" ->
-                        diffstylish.append("    " + key + ": " + parseFile2.get(key) + "\n");
+
+        for (Map<String, Object> entry : diff) {
+            String key = (String) entry.get("key");
+            String status = (String) entry.get("status");
+            Object value = entry.get("value");
+            switch (status) {
+                case "unchanged" -> diffstylish.append("    " + key + ": " + value + "\n");
                 case "changed" -> {
-                    diffstylish.append("  - " + key + ": " + parseFile1.get(key) + "\n");
-                    diffstylish.append("  + " + key + ": " + parseFile2.get(key) + "\n");
+                    diffstylish.append("  - " + key + ": " + entry.get("oldValue") + "\n");
+                    diffstylish.append("  + " + key + ": " + entry.get("newValue") + "\n");
                 }
-                case "removed" ->
-                        diffstylish.append("  - " + key + ": " + parseFile1.get(key) + "\n");
-                case "added" ->
-                        diffstylish.append("  + " + key + ": " + parseFile2.get(key) + "\n");
+                case "removed" -> diffstylish.append("  - " + key + ": " + value + "\n");
+                case "added" -> diffstylish.append("  + " + key + ": " + value + "\n");
             }
         }
 
@@ -73,22 +44,21 @@ public class Formatter {
         return diffstylish.toString();
     }
 
-    public static String plainFormat(
-            Map<String, Object> parseFile1, Map<String, Object> parseFile2) {
+    public static String plainFormat(List<Map<String, Object>> diff) {
         StringBuilder diffstylish = new StringBuilder("\n");
-        Set<String> sortKeys = sortKeys(parseFile1, parseFile2);
-        for (String key : sortKeys) {
+        for (Map<String, Object> entry : diff) {
+            String key = (String) entry.get("key");
+            String status = (String) entry.get("status");
 
-            switch (comparisonFils(key, parseFile1, parseFile2)) {
+            switch (status) {
                 case "changed" -> {
                     diffstylish.append(
                             "Property '"
                                     + key
-                                    + "' was updated. "
-                                    + "From "
-                                    + valueProcessing(parseFile1.get(key))
+                                    + "' was updated. From "
+                                    + valueProcessing(entry.get("oldValue"))
                                     + " to "
-                                    + valueProcessing(parseFile2.get(key))
+                                    + valueProcessing(entry.get("newValue"))
                                     + "\n");
                 }
 
@@ -98,38 +68,34 @@ public class Formatter {
                                 "Property '"
                                         + key
                                         + "' was added with value: "
-                                        + valueProcessing(parseFile2.get(key))
+                                        + valueProcessing(entry.get("value"))
                                         + "\n");
             }
         }
         return diffstylish.toString().trim();
     }
 
-    public static String jsonFormat(Map<String, Object> parseFile1, Map<String, Object> parseFile2)
-            throws Exception {
-        ObjectMapper mapper = new ObjectMapper();
+    public static String jsonFormat(List<Map<String, Object>> diff) throws Exception {
+        ObjectMapper result = new ObjectMapper();
         List<Map<String, Object>> jsonList = new ArrayList<>();
-        Set<String> sortKeys = sortKeys(parseFile1, parseFile2);
-        for (String key : sortKeys) {
-            String status = comparisonFils(key, parseFile1, parseFile2);
-            Object value1 = parseFile1.get(key);
-            Object value2 = parseFile2.get(key);
-            Map<String, Object> diffEntry = new LinkedHashMap<>();
-            diffEntry.put("status", status);
-            diffEntry.put("key", key);
+        for (Map<String, Object> entry : diff) {
+            Map<String, Object> jsonEntry = new LinkedHashMap<>();
+            String status = (String) entry.get("status");
+            jsonEntry.put("status", status);
+            jsonEntry.put("key", entry.get("key"));
 
             switch (status) {
-                case "unchanged" -> diffEntry.put("value", value2);
+                case "unchanged" -> jsonEntry.put("value", entry.get("value"));
                 case "changed" -> {
-                    diffEntry.put("valueOld", value1);
-                    diffEntry.put("valueNew", value2);
+                    jsonEntry.put("valueOld", entry.get("oldValue"));
+                    jsonEntry.put("valueNew", entry.get("newValue"));
                 }
-                case "removed" -> diffEntry.put("value", value1);
-                case "added" -> diffEntry.put("value", value2);
+                case "removed" -> jsonEntry.put("value", entry.get("value"));
+                case "added" -> jsonEntry.put("value", entry.get("value"));
             }
-            jsonList.add(diffEntry);
+            jsonList.add(jsonEntry);
         }
 
-        return mapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonList).trim();
+        return result.writerWithDefaultPrettyPrinter().writeValueAsString(jsonList).trim();
     }
 }
