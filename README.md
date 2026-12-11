@@ -25,10 +25,8 @@ cd java-project-71
 
 ![img.png](app/images/img.png)
 
-![img_1.png](img_1.png)
-
-![img_2.png](img_2.png)
-
+![img_1.png](app/images/img_1.png)
+![img_2.png](app/images/img_2.png)
 
 ---
 

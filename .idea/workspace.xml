@@ -30,6 +30,9 @@
         <task path="$PROJECT_DIR$">
           <activation />
         </task>
+        <task path="$PROJECT_DIR$/app">
+          <activation />
+        </task>
         <projects_view>
           <tree_state>
             <expand>
@@ -102,7 +105,10 @@
     "JAR Application.app-1.0-SNAPSHOT.jar.executor": "Run",
     "Makefile Target..PHONY.executor": "Run",
     "Makefile Target.build.executor": "Run",
+    "Makefile Target.format (1).executor": "Run",
+    "Makefile Target.format.executor": "Run",
     "Makefile Target.install.executor": "Run",
+    "Makefile Target.run-dist (1).executor": "Run",
     "Makefile Target.run-dist-V.executor": "Run",
     "Makefile Target.run-dist-h.executor": "Run",
     "Makefile Target.run-dist-v.executor": "Run",
@@ -137,67 +143,13 @@
       <recent name="D:\Java\projects\app\src\test\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="D:\Java\projects\app\app" />
-      <recent name="D:\Java\projects\app\app\images" />
-      <recent name="D:\Java\projects\app\app\src" />
       <recent name="D:\Java\projects\app" />
+      <recent name="D:\Java\projects\app\app\images" />
+      <recent name="D:\Java\projects\app\app" />
+      <recent name="D:\Java\projects\app\app\src" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.DifferTest (1)">
-    <configuration name="DifferTest (1)" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$/app" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;hexlet.code.DifferTest&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
-    <configuration name="DifferTest.testDefaultToStylish" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;hexlet.code.DifferTest.testDefaultToStylish&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
-      <method v="2" />
-    </configuration>
+  <component name="RunManager" selected="Makefile Target.format (1)">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="app" />
       <method v="2">
@@ -210,13 +162,19 @@
       <method v="2" />
     </configuration>
     <configuration name="build" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
-      <makefile filename="$PROJECT_DIR$/app/Makefile" target="build" workingDirectory="" arguments="">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="build" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="format (1)" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="format" workingDirectory="" arguments="">
         <envs />
       </makefile>
       <method v="2" />
     </configuration>
     <configuration name="install" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
-      <makefile filename="$PROJECT_DIR$/app/Makefile" target="install" workingDirectory="" arguments="">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="install" workingDirectory="" arguments="">
         <envs />
       </makefile>
       <method v="2" />
@@ -227,19 +185,25 @@
       </makefile>
       <method v="2" />
     </configuration>
+    <configuration name="run-gendiff" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="run-gendiff" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
     <list>
-      <item itemvalue="Gradle.DifferTest (1)" />
-      <item itemvalue="Gradle.DifferTest.testDefaultToStylish" />
+      <item itemvalue="Makefile Target.run-gendiff" />
       <item itemvalue="Makefile Target.run-dist" />
       <item itemvalue="Makefile Target.install" />
+      <item itemvalue="Makefile Target.format (1)" />
       <item itemvalue="Makefile Target.build" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.DifferTest (1)" />
+        <item itemvalue="Makefile Target.format (1)" />
+        <item itemvalue="Makefile Target.run-gendiff" />
+        <item itemvalue="Makefile Target.run-dist" />
         <item itemvalue="Makefile Target.install" />
-        <item itemvalue="Makefile Target.install" />
-        <item itemvalue="Makefile Target.build" />
         <item itemvalue="Makefile Target.build" />
       </list>
     </recent_temporary>
