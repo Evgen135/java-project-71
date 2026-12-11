@@ -20,4 +20,5 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build with Gradle
+        working-directory: app
         run: ./gradlew build
