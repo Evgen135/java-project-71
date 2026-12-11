@@ -1,4 +1,4 @@
-// package hexlet.code;
+package hexlet.code;// package hexlet.code;
 //
 // import static hexlet.code.Differ.buildDiff;
 // import static hexlet.code.Differ.getData;

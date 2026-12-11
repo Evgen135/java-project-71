@@ -23,7 +23,7 @@ cd java-project-71
 
 ## Использование
 
-![img.png](images/img.png)
+![img.png](app/images/img.png)
 
 ![img_1.png](img_1.png)
 
